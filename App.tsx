@@ -169,8 +169,6 @@ export default function App() {
   const [vol2, setVol2] = useState(0.6);
   const [vol3, setVol3] = useState(0.8);
   const [, setTick] = useState(0);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
 
   const isDark = theme === Theme.DARK;
 
@@ -238,86 +236,27 @@ export default function App() {
         />
       </div>
 
-      {/* ── Search Overlay (naokiise.com style) ── */}
-      {searchOpen && (
-        <div
-          className="fixed inset-0 z-50 flex justify-center items-start"
-          style={{ paddingTop: '15vh', background: isDark ? 'rgba(0,0,0,0.6)' : 'rgba(255,255,255,0.7)' }}
-          onClick={e => { if (e.target === e.currentTarget) setSearchOpen(false); }}
-        >
-          <div
-            className={`rounded-lg px-5 py-4 w-[90%] max-w-[420px] border ${isDark ? 'bg-black border-white/25 shadow-[0_8px_32px_rgba(0,0,0,0.3)]' : 'bg-white border-black/25 shadow-[0_8px_32px_rgba(0,0,0,0.1)]'}`}
-          >
-            <input
-              autoFocus
-              type="text"
-              value={searchQuery}
-              onChange={e => setSearchQuery(e.target.value)}
-              onKeyDown={e => e.key === 'Escape' && setSearchOpen(false)}
-              placeholder="Search…"
-              className={`w-full bg-transparent border-none outline-none text-[16px] font-[inherit] ${fgClass(isDark, '90')} placeholder:${fgClass(isDark, '50')}`}
-            />
-          </div>
-        </div>
-      )}
-
       {/* ── Site Header (naokiise.com style) ── */}
       <header className="absolute top-0 left-0 w-full z-10 grid px-6 pointer-events-none"
         style={{ height: '56px', gridTemplateColumns: '1fr auto 1fr', fontFamily: "'Inter', system-ui, sans-serif", alignItems: 'center' }}>
 
-        {/* Left: Naoki Ise */}
-        <div className="flex items-center pointer-events-auto">
-          <a
-            href="https://naokiise.com"
-            className={`text-[20px] font-[500] no-underline whitespace-nowrap ${fgClass(isDark, '90')}`}
-            style={{ textDecoration: 'none' }}
-          >
-            Naoki Ise
-          </a>
-        </div>
+        <div />
 
-        {/* Center: sonic type / chaoscillator (active) */}
+        {/* Center: chaoscillator */}
         <div className="flex items-center gap-2 text-[20px] font-[500] pointer-events-auto">
-          <a href="https://naokiise.com" className={`no-underline ${fgClass(isDark, '50')}`} style={{ textDecoration: 'none' }}>sonic type</a>
-          <span className={fgClass(isDark, '25')}>/</span>
           <span className={`${fgClass(isDark, '90')} border-b`} style={{ borderColor: 'currentColor', paddingBottom: '1px' }}>
             chaoscillator
           </span>
         </div>
 
-        {/* Right: About + theme + search */}
+        {/* Right: theme */}
         <div className="flex items-center gap-1 justify-end pointer-events-auto">
-          <a
-            href="https://info.naokiise.com"
-            className={`text-[14px] px-3 py-1.5 transition-colors duration-200 no-underline ${fgClass(isDark, '50')}`}
-            style={{ textDecoration: 'none' }}
-          >
-            About
-          </a>
           <button
             onClick={() => setTheme(t => t === Theme.DARK ? Theme.LIGHT : Theme.DARK)}
             className={iconBtnClass} title="Toggle theme"
+            style={{ color: isDark ? '#fff' : '#000' }}
           >
-            {isDark ? (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/>
-                <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-                <path d="M2 12h2"/><path d="M20 12h2"/>
-                <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-              </svg>
-            ) : (
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/>
-                <path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/>
-                <path d="M2 12h2"/><path d="M20 12h2"/>
-                <path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-              </svg>
-            )}
-          </button>
-<button onClick={() => setSearchOpen(true)} className={iconBtnClass} title="Search">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
+            <span aria-hidden="true" style={{ display: 'block', width: 14, height: 14, borderRadius: '50%', background: 'currentColor' }} />
           </button>
         </div>
       </header>
